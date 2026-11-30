@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PackOnline</title>
+<style>
+:root{--bg:#f6f7fb;--surface:#fff;--text:#1b1d2a;--muted:#6b7086;--line:#e3e5ef;--accent:#e63946;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12131a;--surface:#1c1e2a;--text:#eef0f8;--muted:#9aa0b8;--line:#2d3042;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#12131a;--surface:#1c1e2a;--text:#eef0f8;--muted:#9aa0b8;--line:#2d3042;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.45}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 20px;background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+.logo{font-weight:800;font-size:20px}.logo span{color:var(--accent)}
+.bal{display:flex;align-items:center;gap:8px;font-weight:600}
+button{font:inherit;cursor:pointer;border:0;border-radius:10px;padding:9px 12px;background:var(--accent);color:#fff;font-weight:600}
+button.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+.demo{background:#fff3cd;color:#664d03;text-align:center;font-size:13px;padding:6px 12px}
+main{max-width:1000px;margin:0 auto;padding:20px}
+h2{margin:8px 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.pack{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.art{height:240px;border-radius:12px;display:grid;place-items:center;padding:8px}
+.art svg,.face svg{height:100%;width:auto;max-width:100%;filter:drop-shadow(0 6px 10px rgba(0,0,0,.3))}
+.pack h3{margin:0}.muted{color:var(--muted);font-size:14px}
+.price{font-size:22px;font-weight:800}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row button{flex:1}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:6px 8px;text-align:left;border-bottom:1px solid var(--line)}
+.scroll{overflow-x:auto}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;padding:16px;z-index:20}
+.modal.on{display:flex}
+.box{background:var(--surface);border-radius:16px;padding:20px;max-width:440px;width:100%;max-height:90vh;overflow:auto;text-align:center}
+.box.wide{max-width:760px}
+.card{width:190px;height:260px;margin:14px auto;perspective:900px}
+.inner{position:relative;width:100%;height:100%;transition:transform .8s;transform-style:preserve-3d}
+.card.flip .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:14px;backface-visibility:hidden;display:grid;place-items:center;padding:10px;border:3px solid var(--line)}
+.back{transform:rotateY(180deg);background:var(--surface)}
+.tier{font-weight:800;font-size:18px}.val{font-size:22px;font-weight:800}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px;text-align:left;margin:12px 0}
+.pc{border:2px solid var(--line);border-radius:10px;padding:6px;background:var(--bg);font-size:12px}
+.pc .im{aspect-ratio:5/7;border-radius:6px;background:var(--line);display:grid;place-items:center;color:var(--muted);margin-bottom:4px;overflow:hidden}
+.pc .im img{width:100%;height:100%;object-fit:cover}
+.pc b{display:block}
+.hist{margin-top:28px}
+.hist li{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px}
+ul{list-style:none;padding:0;margin:0}
+.tag{display:inline-block;align-self:flex-start;font-size:11px;font-weight:800;letter-spacing:.04em;padding:3px 8px;border-radius:999px}
+.tag.low{background:#fef3c7;color:#92400e}.tag.high{background:#dcfce7;color:#166534}
+.back img{max-height:120px;max-width:100%;border-radius:6px;margin-bottom:6px}
+</style>
+</head>
+<body>
+<div class="demo">LOCAL DEV – connected to the PHP/MySQL backend (single demo user)</div>
+<header>
+  <div class="logo">Pack<span>Online</span></div>
+  <div class="bal">Balance: <span id="bal">-</span> <button class="ghost" onclick="topup()">+ Dev top-up</button></div>
+</header>
+<main>
+  <h2>Choose a Pack</h2>
+  <div class="grid" id="packs"><p class="muted">Loading...</p></div>
+  <div class="hist"><h2>History</h2><ul id="hist"></ul></div>
+</main>
+<div class="modal" id="m"><div class="box" id="mb"></div></div>
+<script>
+const ART={common:`<svg viewBox="0 0 160 240" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#86efac"/><stop offset="1" stop-color="#065f46"/></linearGradient><pattern id="sg" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M0 0v5" stroke="#0004" stroke-width="2"/></pattern></defs><rect x="12" y="6" width="136" height="228" rx="5" fill="url(#gg)"/><rect x="12" y="6" width="136" height="16" rx="3" fill="url(#sg)"/><rect x="12" y="218" width="136" height="16" rx="3" fill="url(#sg)"/><g transform="rotate(-18 80 110)"><rect x="57" y="62" width="46" height="66" rx="5" fill="#dcfce7"/></g><g transform="rotate(18 80 110)"><rect x="57" y="62" width="46" height="66" rx="5" fill="#bbf7d0"/></g><rect x="57" y="62" width="46" height="66" rx="5" fill="#fff" stroke="#065f46" stroke-width="2"/><path d="M80 76l5.5 11 12 1.8-8.7 8.5 2 12-10.8-5.7-10.8 5.7 2-12-8.7-8.5 12-1.8z" fill="#f59e0b"/><text x="80" y="176" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="24" fill="#fff" stroke="#065f46" stroke-width="1">COMMON</text><text x="80" y="196" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="700" font-size="10" fill="#dcfce7">TRADING CARD PACK</text><path d="M12 6h50l-46 228H12z" fill="#fff" opacity=".12"/><path d="M30 44l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#fff" opacity=".9"/><path d="M128 150l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#fff" opacity=".9"/></svg>`,rare:`<svg viewBox="0 0 160 240" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="gc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7dd3fc"/><stop offset="1" stop-color="#1e3a8a"/></linearGradient><pattern id="sc" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M0 0v5" stroke="#0004" stroke-width="2"/></pattern></defs><rect x="12" y="6" width="136" height="228" rx="5" fill="url(#gc)"/><rect x="12" y="6" width="136" height="16" rx="3" fill="url(#sc)"/><rect x="12" y="218" width="136" height="16" rx="3" fill="url(#sc)"/><g transform="rotate(-18 80 110)"><rect x="57" y="62" width="46" height="66" rx="5" fill="#e0f2fe"/></g><g transform="rotate(18 80 110)"><rect x="57" y="62" width="46" height="66" rx="5" fill="#bae6fd"/></g><rect x="57" y="62" width="46" height="66" rx="5" fill="#fff" stroke="#1e3a8a" stroke-width="2"/><path d="M80 76l5.5 11 12 1.8-8.7 8.5 2 12-10.8-5.7-10.8 5.7 2-12-8.7-8.5 12-1.8z" fill="#f59e0b"/><text x="80" y="176" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="24" fill="#fff" stroke="#1e3a8a" stroke-width="1">RARE</text><text x="80" y="196" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="700" font-size="10" fill="#e0f2fe">TRADING CARD PACK</text><path d="M12 6h50l-46 228H12z" fill="#fff" opacity=".12"/><path d="M30 44l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#fff" opacity=".9"/><path d="M128 150l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#fff" opacity=".9"/></svg>`,legend:`<svg viewBox="0 0 160 240" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7c3aed"/><stop offset="1" stop-color="#0f0a24"/></linearGradient><linearGradient id="gd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fde68a"/><stop offset="1" stop-color="#b45309"/></linearGradient><pattern id="sl" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M0 0v5" stroke="#fde68a55" stroke-width="2"/></pattern></defs><rect x="12" y="6" width="136" height="228" rx="5" fill="url(#gl)" stroke="url(#gd)" stroke-width="3"/><rect x="14" y="8" width="132" height="14" fill="url(#sl)"/><rect x="14" y="218" width="132" height="14" fill="url(#sl)"/><path d="M50 120L56 78L74 100L80 74L86 100L104 78L110 120Z" fill="url(#gd)"/><rect x="50" y="120" width="60" height="9" rx="2" fill="url(#gd)"/><circle cx="56" cy="76" r="4" fill="#fde68a"/><circle cx="80" cy="72" r="4" fill="#fde68a"/><circle cx="104" cy="76" r="4" fill="#fde68a"/><text x="80" y="160" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="19" fill="url(#gd)">LEGENDARY</text><text x="80" y="177" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="700" font-size="9" fill="#ddd6fe">ALL CARDS GRADED</text><rect x="48" y="188" width="64" height="24" rx="4" fill="#fff"/><rect x="48" y="188" width="64" height="7" rx="3" fill="#dc2626"/><text x="80" y="208" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="13" fill="#111">PSA 10</text><path d="M12 6h50l-46 228H12z" fill="#fff" opacity=".1"/><path d="M28 40l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#fde68a"/><path d="M132 140l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#fde68a"/></svg>`};
+const $=id=>document.getElementById(id);
+const rp=n=>"Rp"+Number(n).toLocaleString("id-ID");
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const api=(u,o)=>fetch(u,o).then(r=>r.json());
+const COL={Mythic:"#f5b301",Legendary:"#a855f7",Rare:"#3b82f6",Uncommon:"#10b981",Standard:"#9ca3af"};
+const BG={common:"#d1fae5",rare:"#dbeafe",legend:"#ede9fe"};
+let packs=[],me={balance:0},hist=[],busy=false;
+const base=p=>p.slug.split("-")[0];
+const lo=t=>+t.value_min, hi=t=>+t.value_max;
+const vtxt=t=>lo(t)===hi(t)?rp(lo(t)):rp(lo(t))+" – "+rp(hi(t));
+const rtp=p=>p.tiers.reduce((s,t)=>s+(lo(t)+hi(t))/2*t.prob_ppm/1e6,0)/p.price*100;
+const win=p=>p.tiers.filter(t=>lo(t)>=p.price).reduce((s,t)=>s+ +t.prob_ppm,0)/1e4;
+
+async function refresh(){
+  try{
+    const [a,b,c]=await Promise.all([api("packs.php"),api("me.php"),api("history.php")]);
+    packs=a.packs.map(p=>({...p,price:+p.price}));me=b.user;me.balance=+me.balance;hist=c.history;render();
+  }catch(e){
+    $("packs").innerHTML='<p class="muted">Cannot reach the backend. In the project folder run <b>php -S localhost:8000</b>, then open http://localhost:8000</p>';
+  }
+}
+function render(){
+  $("bal").textContent=rp(me.balance);
+  $("packs").innerHTML=packs.map(p=>{const b=base(p),low=p.variant==="low";
+    return `<div class="pack">
+    <div class="art" style="background:${BG[b]}">${ART[b]}</div>
+    <span class="tag ${p.variant}">${low?"LOW CHANCE · BIG JACKPOT":"HIGH CHANCE · FREQUENT WINS"}</span>
+    <h3>${esc(p.name)}</h3><div class="price">${rp(p.price)}</div>
+    <div class="muted">Top prize up to ${rp(hi(p.tiers[0]))}<br>Chance to win at least the pack price: ${win(p).toFixed(1)}%<br>RTP ± ${rtp(p).toFixed(0)}%</div>
+    <div class="row"><button class="ghost" onclick="odds(${p.id})">Odds</button><button class="ghost" onclick="gallery(${p.id})">Prize Pool</button><button onclick="open_(${p.id})">Open Pack</button></div></div>`}).join("");
+  $("hist").innerHTML=hist.length?hist.map(h=>`<li><span>${esc(h.pack)} – <b style="color:${COL[h.tier_name]||"inherit"}">${esc(h.tier_name)}</b></span><span>${rp(h.value)}</span></li>`).join(""):'<li class="muted">No packs opened yet.</li>';
+}
+function show(h,w){const b=$("mb");b.className="box"+(w?" wide":"");b.innerHTML=h;$("m").classList.add("on")}
+function close_(){$("m").classList.remove("on");refresh()}
+$("m").addEventListener("click",e=>{if(e.target.id==="m")close_()});
+function odds(id){const p=packs.find(x=>x.id==id);
+  show(`<h3>${esc(p.name)}</h3><div class="scroll"><table><tr><th>Tier</th><th>Value</th><th>Odds</th></tr>${p.tiers.map(t=>`<tr><td style="color:${COL[t.tier_name]};font-weight:700">${t.tier_name}</td><td>${vtxt(t)}</td><td>${(t.prob_ppm/1e4).toFixed(2)}%</td></tr>`).join("")}</table></div>
+  <p class="muted">RTP (average value returned): ${rtp(p).toFixed(1)}%. The prize pool is restocked after every opening, so odds never change.</p>
+  <div class="row"><button class="ghost" onclick="gallery(${p.id})">Prize Pool</button><button onclick="close_()">Close</button></div>`)}
+async function gallery(id){const p=packs.find(x=>x.id==id);
+  let cards=[];try{cards=(await api("pool.php?pack_id="+id)).cards}catch(e){}
+  const order=p.tiers.map(t=>t.tier_name);cards.sort((a,b)=>order.indexOf(a.tier_name)-order.indexOf(b.tier_name));
+  show(`<h3>${esc(p.name)} – Prize Pool</h3>`+(cards.length?`<div class="pgrid">${cards.map(c=>`<div class="pc" style="border-color:${COL[c.tier_name]}"><div class="im">${c.image_url?`<img src="${esc(c.image_url)}" alt="">`:"No photo"}</div><b>${esc(c.name)}</b><span style="color:${COL[c.tier_name]};font-weight:700">${c.tier_name}</span><br>${rp(c.value)}</div>`).join("")}</div>`:`<p class="muted">No cards added yet. Until the pool is filled, openings return a placeholder card with a random value inside the tier range.</p>`)+
+  `<div class="row"><button class="ghost" onclick="odds(${p.id})">Odds</button><button onclick="close_()">Close</button></div>`,true)}
+async function open_(id){
+  if(busy)return;busy=true;
+  try{
+    const r=await api("open_pack.php",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({pack_id:id})});
+    if(!r.ok){show(`<h3>Could not open pack</h3><p class="muted">${esc(r.error)}</p><button onclick="close_()">OK</button>`);return}
+    me.balance=r.balance;$("bal").textContent=rp(me.balance);
+    const p=packs.find(x=>x.id==id),c=COL[r.tier]||"#999";
+    show(`<h3>${esc(p.name)}</h3><div class="card" onclick="this.classList.add('flip')"><div class="inner">
+      <div class="face front" style="padding:0;overflow:hidden;background:var(--surface)">${ART[base(p)]}</div>
+      <div class="face back" style="border-color:${c};flex-direction:column">${r.card.image_url?`<img src="${esc(r.card.image_url)}" alt="">`:""}<div class="tier" style="color:${c}">${esc(r.tier)}</div><div class="val">${rp(r.value)}</div><div class="muted">${esc(r.card.name)}</div></div></div></div>
+      <p class="muted">Tap the card to reveal</p>
+      <div class="row"><button class="ghost" onclick="close_()">Close</button><button onclick="close_();open_(${id})">Open Again</button></div>`);
+  }catch(e){show('<h3>Network error</h3><p class="muted">Is the PHP server still running?</p><button onclick="close_()">OK</button>')}
+  finally{busy=false}
+}
+async function topup(){
+  try{const r=await api("dev_topup.php",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({amount:500000})});
+    if(r.ok){me.balance=r.balance;render()}else alert(r.error)}catch(e){alert("Top-up failed")}
+}
+refresh();
+</script>
+</body>
+</html>
