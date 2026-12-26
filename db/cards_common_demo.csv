@@ -1,0 +1,103 @@
+pack_slug,tier,name,value,image_url
+common-low,Standard,Dialga · 30th Anniv #105,1000,/img/cards/dialga-30th-anniv-105.webp
+common-low,Standard,Reshiram · 30th Anniv #014,1000,/img/cards/reshiram-30th-anniv-014.webp
+common-low,Standard,Zacian · 30th Anniv #108,1100,/img/cards/zacian-30th-anniv-108.webp
+common-low,Standard,Palkia · 30th Anniv #020,1300,/img/cards/palkia-30th-anniv-020.webp
+common-low,Standard,Mew · 30th Anniv #067,1500,/img/cards/mew-30th-anniv-067.webp
+common-low,Standard,Caterpie · SV 151,2000,/img/cards/caterpie-sv-151.webp
+common-low,Standard,Pidgey · SV 151,2500,/img/cards/pidgey-sv-151.webp
+common-low,Standard,Rattata · SV 151,3000,/img/cards/rattata-sv-151.webp
+common-low,Standard,Psyduck · SV 151,4000,/img/cards/psyduck-sv-151.webp
+common-low,Standard,Magikarp · SV 151,5500,/img/cards/magikarp-sv-151.webp
+common-low,Uncommon,Ivysaur · SV 151,6500,/img/cards/ivysaur-sv-151.webp
+common-low,Uncommon,Haunter · SV 151,6800,/img/cards/haunter-sv-151.webp
+common-low,Uncommon,Charmeleon · SV 151,7000,/img/cards/charmeleon-sv-151.webp
+common-low,Uncommon,Arcanine · SV 151,7200,/img/cards/arcanine-sv-151.webp
+common-low,Uncommon,Wartortle · SV 151,7500,/img/cards/wartortle-sv-151.webp
+common-low,Uncommon,Pikachu · SV 151,8000,/img/cards/pikachu-sv-151.webp
+common-low,Uncommon,Beedrill · SV 151,8500,/img/cards/beedrill-sv-151.webp
+common-low,Uncommon,Articuno · SV 151,8800,/img/cards/articuno-sv-151.webp
+common-low,Uncommon,Vaporeon · SV 151,9000,/img/cards/vaporeon-sv-151.webp
+common-low,Uncommon,Moltres · SV 151,9500,/img/cards/moltres-sv-151.webp
+common-low,Rare,Raichu · SV 151,11000,/img/cards/raichu-sv-151.webp
+common-low,Rare,Arbok ex · SV 151,12000,/img/cards/arbok-ex-sv-151.webp
+common-low,Rare,Jynx ex · SV 151,13000,/img/cards/jynx-ex-sv-151.webp
+common-low,Rare,Wigglytuff ex · SV 151,14000,/img/cards/wigglytuff-ex-sv-151.webp
+common-low,Rare,Kangaskhan ex · SV 151,15000,/img/cards/kangaskhan-ex-sv-151.webp
+common-low,Rare,Ninetales ex · SV 151,16000,/img/cards/ninetales-ex-sv-151.webp
+common-low,Rare,Golem ex · SV 151,17000,/img/cards/golem-ex-sv-151.webp
+common-low,Rare,Venusaur ex · SV 151,18000,/img/cards/venusaur-ex-sv-151.webp
+common-low,Rare,Mewtwo · SV 151,19000,/img/cards/mewtwo-sv-151.webp
+common-low,Rare,Gengar · SV 151,19500,/img/cards/gengar-sv-151.webp
+common-low,Legendary,Zapdos ex · SV 151,22000,/img/cards/zapdos-ex-sv-151.webp
+common-low,Legendary,Wishiwashi ex full art · Delta Reign,22000,/img/cards/wishiwashi-ex-full-art-delta-reign.webp
+common-low,Legendary,Alakazam ex · SV 151,25000,/img/cards/alakazam-ex-sv-151.webp
+common-low,Legendary,Dragonite · SV 151,25000,/img/cards/dragonite-sv-151.webp
+common-low,Legendary,Heat Rotom ex full art · Delta Reign,26000,/img/cards/heat-rotom-ex-full-art-delta-reign.webp
+common-low,Legendary,Enamorus · Delta Reign,34000,/img/cards/enamorus-delta-reign.webp
+common-low,Legendary,Pincurchin · Delta Reign,35000,/img/cards/pincurchin-delta-reign.webp
+common-low,Legendary,Trainer Aarune SR · Delta Reign,36000,/img/cards/trainer-aarune-sr-delta-reign.webp
+common-low,Legendary,Malamar ex full art · Delta Reign,39000,/img/cards/malamar-ex-full-art-delta-reign.webp
+common-low,Legendary,Electrivire AR · Delta Reign,41000,/img/cards/electrivire-ar-delta-reign.webp
+common-low,Mythic,Mega Rayquaza ex · Delta Reign,51000,/img/cards/mega-rayquaza-ex-delta-reign.webp
+common-low,Mythic,Trainer Zinnia's Trust · Delta Reign,59000,/img/cards/trainer-zinnia-s-trust-delta-reign.webp
+common-low,Mythic,Raikou ex full art · Delta Reign,60000,/img/cards/raikou-ex-full-art-delta-reign.webp
+common-low,Mythic,Altaria AR · Delta Reign,68000,/img/cards/altaria-ar-delta-reign.webp
+common-low,Mythic,Zorua AR · Delta Reign,95000,/img/cards/zorua-ar-delta-reign.webp
+common-low,Mythic,Azurill AR · Delta Reign,96000,/img/cards/azurill-ar-delta-reign.webp
+common-low,Mythic,Golem ex full art · SV 151,102000,/img/cards/golem-ex-full-art-sv-151.webp
+common-low,Mythic,Mew ex · SV 151,115000,/img/cards/mew-ex-sv-151.webp
+common-low,Mythic,Alakazam ex full art · SV 151,148000,/img/cards/alakazam-ex-full-art-sv-151.webp
+common-low,Mythic,Sprigatito AR · Delta Reign,153000,/img/cards/sprigatito-ar-delta-reign.webp
+common-low,Mythic,Mew · Mega Promo 105 30th Anniv,200000,/img/cards/mew-mega-promo-105-30th-anniv.webp
+common-high,Standard,Dialga · 30th Anniv #105,1000,/img/cards/dialga-30th-anniv-105.webp
+common-high,Standard,Reshiram · 30th Anniv #014,1000,/img/cards/reshiram-30th-anniv-014.webp
+common-high,Standard,Zacian · 30th Anniv #108,1100,/img/cards/zacian-30th-anniv-108.webp
+common-high,Standard,Palkia · 30th Anniv #020,1300,/img/cards/palkia-30th-anniv-020.webp
+common-high,Standard,Mew · 30th Anniv #067,1500,/img/cards/mew-30th-anniv-067.webp
+common-high,Standard,Caterpie · SV 151,2000,/img/cards/caterpie-sv-151.webp
+common-high,Standard,Pidgey · SV 151,2500,/img/cards/pidgey-sv-151.webp
+common-high,Standard,Rattata · SV 151,3000,/img/cards/rattata-sv-151.webp
+common-high,Standard,Psyduck · SV 151,4000,/img/cards/psyduck-sv-151.webp
+common-high,Standard,Magikarp · SV 151,5500,/img/cards/magikarp-sv-151.webp
+common-high,Uncommon,Ivysaur · SV 151,6500,/img/cards/ivysaur-sv-151.webp
+common-high,Uncommon,Haunter · SV 151,6800,/img/cards/haunter-sv-151.webp
+common-high,Uncommon,Charmeleon · SV 151,7000,/img/cards/charmeleon-sv-151.webp
+common-high,Uncommon,Arcanine · SV 151,7200,/img/cards/arcanine-sv-151.webp
+common-high,Uncommon,Wartortle · SV 151,7500,/img/cards/wartortle-sv-151.webp
+common-high,Uncommon,Pikachu · SV 151,8000,/img/cards/pikachu-sv-151.webp
+common-high,Uncommon,Beedrill · SV 151,8500,/img/cards/beedrill-sv-151.webp
+common-high,Uncommon,Articuno · SV 151,8800,/img/cards/articuno-sv-151.webp
+common-high,Uncommon,Vaporeon · SV 151,9000,/img/cards/vaporeon-sv-151.webp
+common-high,Uncommon,Moltres · SV 151,9500,/img/cards/moltres-sv-151.webp
+common-high,Rare,Raichu · SV 151,11000,/img/cards/raichu-sv-151.webp
+common-high,Rare,Arbok ex · SV 151,12000,/img/cards/arbok-ex-sv-151.webp
+common-high,Rare,Jynx ex · SV 151,13000,/img/cards/jynx-ex-sv-151.webp
+common-high,Rare,Wigglytuff ex · SV 151,14000,/img/cards/wigglytuff-ex-sv-151.webp
+common-high,Rare,Kangaskhan ex · SV 151,15000,/img/cards/kangaskhan-ex-sv-151.webp
+common-high,Rare,Ninetales ex · SV 151,16000,/img/cards/ninetales-ex-sv-151.webp
+common-high,Rare,Golem ex · SV 151,17000,/img/cards/golem-ex-sv-151.webp
+common-high,Rare,Venusaur ex · SV 151,18000,/img/cards/venusaur-ex-sv-151.webp
+common-high,Rare,Mewtwo · SV 151,19000,/img/cards/mewtwo-sv-151.webp
+common-high,Rare,Gengar · SV 151,19500,/img/cards/gengar-sv-151.webp
+common-high,Legendary,Zapdos ex · SV 151,22000,/img/cards/zapdos-ex-sv-151.webp
+common-high,Legendary,Wishiwashi ex full art · Delta Reign,22000,/img/cards/wishiwashi-ex-full-art-delta-reign.webp
+common-high,Legendary,Alakazam ex · SV 151,25000,/img/cards/alakazam-ex-sv-151.webp
+common-high,Legendary,Dragonite · SV 151,25000,/img/cards/dragonite-sv-151.webp
+common-high,Legendary,Heat Rotom ex full art · Delta Reign,26000,/img/cards/heat-rotom-ex-full-art-delta-reign.webp
+common-high,Legendary,Enamorus · Delta Reign,34000,/img/cards/enamorus-delta-reign.webp
+common-high,Legendary,Pincurchin · Delta Reign,35000,/img/cards/pincurchin-delta-reign.webp
+common-high,Legendary,Trainer Aarune SR · Delta Reign,36000,/img/cards/trainer-aarune-sr-delta-reign.webp
+common-high,Legendary,Malamar ex full art · Delta Reign,39000,/img/cards/malamar-ex-full-art-delta-reign.webp
+common-high,Legendary,Electrivire AR · Delta Reign,41000,/img/cards/electrivire-ar-delta-reign.webp
+common-high,Mythic,Mega Rayquaza ex · Delta Reign,51000,/img/cards/mega-rayquaza-ex-delta-reign.webp
+common-high,Mythic,Trainer Zinnia's Trust · Delta Reign,59000,/img/cards/trainer-zinnia-s-trust-delta-reign.webp
+common-high,Mythic,Raikou ex full art · Delta Reign,60000,/img/cards/raikou-ex-full-art-delta-reign.webp
+common-high,Mythic,Altaria AR · Delta Reign,68000,/img/cards/altaria-ar-delta-reign.webp
+common-high,Mythic,Zorua AR · Delta Reign,95000,/img/cards/zorua-ar-delta-reign.webp
+common-high,Mythic,Azurill AR · Delta Reign,96000,/img/cards/azurill-ar-delta-reign.webp
+common-high,Mythic,Golem ex full art · SV 151,102000,/img/cards/golem-ex-full-art-sv-151.webp
+common-high,Mythic,Mew ex · SV 151,115000,/img/cards/mew-ex-sv-151.webp
+common-high,Mythic,Alakazam ex full art · SV 151,148000,/img/cards/alakazam-ex-full-art-sv-151.webp
+common-high,Mythic,Sprigatito AR · Delta Reign,153000,/img/cards/sprigatito-ar-delta-reign.webp
+common-high,Mythic,Mew · Mega Promo 105 30th Anniv,200000,/img/cards/mew-mega-promo-105-30th-anniv.webp

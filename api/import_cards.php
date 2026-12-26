@@ -1,7 +1,8 @@
 <?php
 // Run: php api/import_cards.php db/cards.csv [--replace]
 // CSV columns: pack_slug,tier,name,value,image_url
-// --replace switches off all current cards first (they stay in the table so old history still makes sense).
+// --replace switches off the current cards of every pack that appears in the CSV first. Other packs are untouched.
+// Old cards stay in the table (just inactive) so past history still makes sense.
 if (PHP_SAPI !== 'cli') exit('CLI only');
 require __DIR__ . '/config.php';
 
@@ -16,14 +17,24 @@ foreach ($pdo->query('SELECT pack_id, tier_name, value_min, value_max FROM pack_
     $ranges[$t['pack_id'] . '|' . $t['tier_name']] = [(int)$t['value_min'], (int)$t['value_max']];
 }
 
-$pdo->beginTransaction();
-if ($replace) $pdo->exec('UPDATE cards SET active = 0');
-$ins = $pdo->prepare('INSERT INTO cards (pack_id, tier_name, name, value, image_url) VALUES (?, ?, ?, ?, ?)');
+$rows = [];
+$inFile = [];
 $fh = fopen($file, 'r');
 fgetcsv($fh); // header row
-$ok = $bad = 0;
 while (($r = fgetcsv($fh)) !== false) {
     if (count($r) < 4 || trim($r[0]) === '') continue;
+    $rows[] = $r;
+    $inFile[trim($r[0])] = true;
+}
+
+$pdo->beginTransaction();
+if ($replace) {
+    $off = $pdo->prepare('UPDATE cards SET active = 0 WHERE pack_id = ?');
+    foreach (array_keys($inFile) as $slug) if (isset($packs[$slug])) $off->execute([$packs[$slug]]);
+}
+$ins = $pdo->prepare('INSERT INTO cards (pack_id, tier_name, name, value, image_url) VALUES (?, ?, ?, ?, ?)');
+$ok = $bad = 0;
+foreach ($rows as $r) {
     $slug = trim($r[0]); $tier = trim($r[1]); $name = trim($r[2]); $value = (int)$r[3];
     $img  = trim($r[4] ?? '') ?: null;
     $pid  = $packs[$slug] ?? null;

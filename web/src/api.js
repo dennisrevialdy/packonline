@@ -19,4 +19,6 @@ export const api = {
   logout: () => call('logout.php', {}),
   open: pack_id => call('open_pack.php', { pack_id }),
   topup: () => call('dev_topup.php', { amount: 500000 }),
+  inventory: () => call('inventory.php'),
+  sell: ids => call('sell_back.php', { ids }),
 };

@@ -51,3 +51,6 @@ ul{list-style:none;padding:0;margin:0}
 .form input{font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text)}
 .err{color:#dc2626;font-size:14px;margin:0}
 .link{background:none;border:0;color:var(--accent);padding:0;font-weight:700;cursor:pointer}
+.tabs{display:flex;gap:8px;margin:0 0 6px}
+.pgrid.big{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.pc button{margin-top:6px;width:100%;padding:6px;font-size:12px}

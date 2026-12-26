@@ -65,7 +65,7 @@ CREATE TABLE wallet_ledger (
   id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
   user_id INT UNSIGNED NOT NULL,
   amount BIGINT NOT NULL,
-  type ENUM('topup','open_pack') NOT NULL,
+  type ENUM('topup','open_pack','sell_back') NOT NULL,
   ref_id BIGINT NULL,
   balance_after BIGINT NOT NULL,
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
@@ -73,6 +73,26 @@ CREATE TABLE wallet_ledger (
   FOREIGN KEY (user_id) REFERENCES users(id)
 ) ENGINE=InnoDB;
 
+
+CREATE TABLE inventory (
+  id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  user_id INT UNSIGNED NOT NULL,
+  pack_id INT UNSIGNED NOT NULL,
+  card_id INT UNSIGNED NULL,
+  gacha_log_id BIGINT UNSIGNED NOT NULL UNIQUE,
+  tier_name VARCHAR(20) NOT NULL,
+  name VARCHAR(120) NOT NULL,
+  image_url VARCHAR(255) NULL,
+  value BIGINT NOT NULL,
+  status ENUM('owned','sold_back','shipping_requested','shipped') NOT NULL DEFAULT 'owned',
+  sell_price BIGINT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  sold_at TIMESTAMP NULL,
+  KEY (user_id, status),
+  FOREIGN KEY (user_id) REFERENCES users(id),
+  FOREIGN KEY (pack_id) REFERENCES packs(id),
+  FOREIGN KEY (gacha_log_id) REFERENCES gacha_log(id)
+) ENGINE=InnoDB;
 
 INSERT INTO packs (id, slug, name, price, variant) VALUES
 (1, 'common-low', 'Common (Low Chance)', 10000, 'low'),

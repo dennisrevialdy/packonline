@@ -8,7 +8,8 @@ const BG = { common: '#d1fae5', rare: '#dbeafe', legend: '#ede9fe' };
 const lo = t => +t.value_min;
 const hi = t => +t.value_max;
 const vtxt = t => (lo(t) === hi(t) ? rp(lo(t)) : rp(lo(t)) + ' – ' + rp(hi(t)));
-const rtp = p => (p.tiers.reduce((s, t) => s + ((lo(t) + hi(t)) / 2) * t.prob_ppm / 1e6, 0) / p.price) * 100;
+const avgVal = t => (t.card_avg != null ? +t.card_avg : (lo(t) + hi(t)) / 2); // real cards if the tier has some
+const rtp = p => (p.tiers.reduce((s, t) => s + avgVal(t) * t.prob_ppm / 1e6, 0) / p.price) * 100;
 const win = p => p.tiers.filter(t => lo(t) >= p.price).reduce((s, t) => s + +t.prob_ppm, 0) / 1e4;
 const base = p => p.slug.split('-')[0];
 
@@ -111,8 +112,16 @@ function Pool({ pack, onClose, onOdds }) {
   );
 }
 
-function Result({ pack, r, onClose, onAgain }) {
+function Result({ pack, r, onClose, onAgain, onSold }) {
   const [flip, setFlip] = useState(false);
+  const [sold, setSold] = useState(null);
+  const [busy, setBusy] = useState(false);
+  async function sell() {
+    setBusy(true);
+    const s = await api.sell([r.inventory_id]);
+    setBusy(false);
+    if (s.ok) { setSold(s.credited); onSold(s.balance); } else alert(s.error);
+  }
   const c = COL[r.tier] || '#999';
   return (
     <Modal onClose={onClose}>
@@ -128,9 +137,47 @@ function Result({ pack, r, onClose, onAgain }) {
           </div>
         </div>
       </div>
-      <p className="muted">Tap the card to reveal</p>
+      {!flip && <p className="muted">Tap the card to reveal</p>}
+      {flip && (sold !== null ? (
+        <p className="muted">Sold back for {rp(sold)}. It was added to your balance.</p>
+      ) : (
+        <button className="ghost" disabled={busy} onClick={sell} style={{ width: '100%', marginBottom: 8 }}>
+          Sell back for {rp(r.sell_price)} ({r.sellback_percent}%)
+        </button>
+      ))}
       <div className="row"><button className="ghost" onClick={onClose}>Close</button><button onClick={onAgain}>Open Again</button></div>
     </Modal>
+  );
+}
+
+function Cards({ onSold }) {
+  const [data, setData] = useState(null);
+  const load = async () => setData(await api.inventory());
+  useEffect(() => { load(); }, []);
+
+  async function sell(c) {
+    if (!window.confirm('Sell ' + c.name + ' for ' + rp(c.sell_price) + '?')) return;
+    const s = await api.sell([c.id]);
+    if (s.ok) { onSold(s.balance); load(); } else { alert(s.error); load(); }
+  }
+
+  if (!data) return <p className="muted">Loading...</p>;
+  if (!data.ok) return <p className="muted">{data.error}</p>;
+  if (!data.items.length) return <p className="muted">You have no cards yet. Open a pack!</p>;
+  return (
+    <>
+      <p className="muted">Selling back pays {data.sellback_percent}% of the card value to your balance. That balance can only be used to open packs.</p>
+      <div className="pgrid big">
+        {data.items.map(c => (
+          <div className="pc" key={c.id} style={{ borderColor: COL[c.tier_name] }}>
+            <div className="im">{c.image_url ? <img src={c.image_url} alt="" /> : 'No photo'}</div>
+            <b>{c.name}</b>
+            <span style={{ color: COL[c.tier_name], fontWeight: 700 }}>{c.tier_name}</span><br />{rp(c.value)}
+            <button className="ghost" onClick={() => sell(c)}>Sell {rp(c.sell_price)}</button>
+          </div>
+        ))}
+      </div>
+    </>
   );
 }
 
@@ -140,6 +187,7 @@ export default function App() {
   const [hist, setHist] = useState([]);
   const [ready, setReady] = useState(false);
   const [modal, setModal] = useState(null);
+  const [view, setView] = useState('packs');
   const busy = useRef(false);
 
   const loadHist = async () => setHist((await api.history()).history || []);
@@ -184,6 +232,7 @@ export default function App() {
     await api.logout();
     setUser(null);
     setHist([]);
+    setView('packs');
   }
 
   const m = modal;
@@ -203,6 +252,19 @@ export default function App() {
         )}
       </header>
       <main>
+        {user && (
+          <div className="tabs">
+            <button className={view === 'packs' ? '' : 'ghost'} onClick={() => setView('packs')}>Packs</button>
+            <button className={view === 'cards' ? '' : 'ghost'} onClick={() => setView('cards')}>My Cards</button>
+          </div>
+        )}
+        {user && view === 'cards' ? (
+          <>
+            <h2>My Cards</h2>
+            <Cards onSold={b => setUser(u => ({ ...u, balance: b }))} />
+          </>
+        ) : (
+        <>
         <h2>Choose a Pack</h2>
         {!ready ? <p className="muted">Loading...</p> : !packs.length ? (
           <p className="muted">Cannot reach the backend. In the project folder run <b>php -S localhost:8000</b>.</p>
@@ -241,12 +303,14 @@ export default function App() {
             </ul>
           </div>
         )}
+        </>
+        )}
       </main>
 
       {m?.type === 'auth' && <AuthModal onClose={() => setModal(null)} onDone={u => { setUser(u); setModal(null); loadHist(); }} />}
       {m?.type === 'odds' && <Odds pack={byId(m.id)} onClose={closeModal} onPool={() => setModal({ type: 'pool', id: m.id })} />}
       {m?.type === 'pool' && <Pool pack={byId(m.id)} onClose={closeModal} onOdds={() => setModal({ type: 'odds', id: m.id })} />}
-      {m?.type === 'result' && <Result pack={byId(m.id)} r={m.r} onClose={closeModal} onAgain={() => { setModal(null); open(m.id); }} />}
+      {m?.type === 'result' && <Result pack={byId(m.id)} r={m.r} onClose={closeModal} onAgain={() => { setModal(null); open(m.id); }} onSold={b => setUser(u => ({ ...u, balance: b }))} />}
       {m?.type === 'msg' && (
         <Modal onClose={closeModal}>
           <h3>Could not complete</h3>

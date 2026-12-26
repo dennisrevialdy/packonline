@@ -58,11 +58,17 @@ try {
     $pdo->prepare('INSERT INTO gacha_log (user_id, pack_id, tier_name, card_id, value, price, roll_ppm, balance_after) VALUES (?,?,?,?,?,?,?,?)')
         ->execute([$userId, $packId, $hit['tier_name'], $card['id'], $value, $pack['price'], $roll, $newBal]);
     $logId = (int)$pdo->lastInsertId();
+    $pdo->prepare('INSERT INTO inventory (user_id, pack_id, card_id, gacha_log_id, tier_name, name, image_url, value) VALUES (?,?,?,?,?,?,?,?)')
+        ->execute([$userId, $packId, $card['id'], $logId, $hit['tier_name'], $card['name'], $card['image_url'], $value]);
+    $invId = (int)$pdo->lastInsertId();
     $pdo->prepare("INSERT INTO wallet_ledger (user_id, amount, type, ref_id, balance_after) VALUES (?, ?, 'open_pack', ?, ?)")
         ->execute([$userId, -$pack['price'], $logId, $newBal]);
 
     $pdo->commit();
-    json_out(['ok' => true, 'tier' => $hit['tier_name'], 'card' => $card, 'value' => $value, 'balance' => $newBal]);
+    json_out([
+        'ok' => true, 'tier' => $hit['tier_name'], 'card' => $card, 'value' => $value, 'balance' => $newBal,
+        'inventory_id' => $invId, 'sell_price' => intdiv($value * SELLBACK_PERCENT, 100), 'sellback_percent' => SELLBACK_PERCENT,
+    ]);
 } catch (RuntimeException $e) {
     if ($pdo->inTransaction()) $pdo->rollBack();
     json_out(['ok' => false, 'error' => $e->getMessage()], 400);

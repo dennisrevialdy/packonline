@@ -3,6 +3,9 @@
 $db = ['host' => '127.0.0.1', 'name' => 'packonline', 'user' => 'root', 'pass' => ''];
 if (is_file(__DIR__ . '/config.local.php')) $db = array_merge($db, require __DIR__ . '/config.local.php');
 
+// Share of a card's value paid back to the balance when a user sells it back
+const SELLBACK_PERCENT = 80;
+
 $pdo = new PDO("mysql:host={$db['host']};dbname={$db['name']};charset=utf8mb4", $db['user'], $db['pass'], [
     PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
     PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
