@@ -54,3 +54,7 @@ ul{list-style:none;padding:0;margin:0}
 .tabs{display:flex;gap:8px;margin:0 0 6px}
 .pgrid.big{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
 .pc button{margin-top:6px;width:100%;padding:6px;font-size:12px}
+.ten{width:100%;background:#1d3557}
+.pc.pick{cursor:pointer}.pc.pick.on{outline:3px solid var(--accent);outline-offset:1px}
+.divider{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:13px;margin:10px 0}
+.divider::before,.divider::after{content:"";flex:1;height:1px;background:var(--line)}

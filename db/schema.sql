@@ -6,6 +6,7 @@ CREATE TABLE users (
   name VARCHAR(80) NOT NULL,
   email VARCHAR(190) NULL UNIQUE,
   password_hash VARCHAR(255) NULL,
+  google_sub VARCHAR(255) NULL UNIQUE,
   balance BIGINT NOT NULL DEFAULT 0 CHECK (balance >= 0),
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB;
@@ -55,6 +56,8 @@ CREATE TABLE gacha_log (
   price BIGINT NOT NULL,
   roll_ppm INT UNSIGNED NOT NULL,
   balance_after BIGINT NOT NULL,
+  guaranteed TINYINT(1) NOT NULL DEFAULT 0,
+  bundle_id VARCHAR(16) NULL,
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
   KEY (user_id),
   FOREIGN KEY (user_id) REFERENCES users(id),

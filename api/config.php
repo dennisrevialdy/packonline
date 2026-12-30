@@ -6,6 +6,13 @@ if (is_file(__DIR__ . '/config.local.php')) $db = array_merge($db, require __DIR
 // Share of a card's value paid back to the balance when a user sells it back
 const SELLBACK_PERCENT = 80;
 
+// 10x pull: at least BUNDLE_MIN_SMALL_HITS of the BUNDLE_SIZE cards are SMALL_HIT_TIER or better
+const BUNDLE_SIZE = 10;
+const BUNDLE_MIN_SMALL_HITS = 5;
+const SMALL_HIT_TIER = 'Uncommon';
+
+define('GOOGLE_CLIENT_ID', (string)($db['google_client_id'] ?? '')); // public value, set in config.local.php
+
 $pdo = new PDO("mysql:host={$db['host']};dbname={$db['name']};charset=utf8mb4", $db['user'], $db['pass'], [
     PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
     PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
